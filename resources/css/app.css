@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --text-primary: #111827;
+  --text-secondary: #475569;
+  --border-default: #E2E8F0;
+  --accent-ink: #111827;
+  --accent-teal: #0D9488;
+  --status-safe: #0F766E;
+  --status-warn: #B45309;
+  --status-danger: #B91C1C;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-teal);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-eco-600 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-eco-600;
+  }
+
+  .btn-eco {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-eco-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-eco-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-eco-600;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-border bg-surface;
+  }
+
+  .form-label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5;
+  }
+
+  .form-input {
+    @apply w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-ink placeholder-slate-400 transition-colors focus:border-eco-600 focus:outline-none focus:ring-2 focus:ring-eco-600/20;
+  }
+}
